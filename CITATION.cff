@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use ic3o in research, please cite this project and the specific revision or release used."
+type: software
+title: "ic3o: Recursive, Contract-Governed Application Development Framework"
+authors:
+  - name: "Affect Dynamics"
+repository-code: "https://github.com/Affect-Dynamics/ic3o-developer-preview"
+url: "https://affect-dynamics.github.io/ic3o-developer-preview/"
+license: Apache-2.0
+abstract: "An open-source framework for recursively composed, contract-governed applications, organized around Intake, Context, Contract, Capability, and Outtake."
