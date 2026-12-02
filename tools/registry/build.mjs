@@ -80,6 +80,7 @@ export async function main(root,output,token){
     const data=await buildCatalog(root,revision,{lookup:token?commit=>lookupGithub(commit,token):async commit=>githubAttribution(commit,null,[])});
     fs.mkdirSync(output,{recursive:true});
     for(const file of ['index.html','quickstart.html','contribute.html','registry.html','status.html','style.css','app.mjs','status.mjs','cycle.svg','architecture.html','first-app.html','language.html','composition.html','infrastructure.html','cli.html','troubleshoot.html','docs.mjs'])fs.copyFileSync(path.join(root,'tools','registry','site',file),path.join(output,file));
+    fs.cpSync(path.join(root,'public','docs','book'),path.join(output,'book'),{recursive:true});
     fs.writeFileSync(path.join(output,'catalog.json'),JSON.stringify(data,null,2)+'\n');
     fs.writeFileSync(path.join(output,'.nojekyll'),'');
     console.log('Registry: '+data.entries.length+' native definitions at '+revision);
