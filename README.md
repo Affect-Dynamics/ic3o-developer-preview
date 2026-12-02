@@ -6,6 +6,12 @@ Intake · Context · Contract · Capability · Outtake
 
 ic3o is an open-source framework for building recursively composed, contract-governed applications. A capability can be another pipeline with the same interface. Applications can reuse functional libraries called Modes without committing to a specific intelligence provider.
 
+Originally developed at **Affect Dynamics** and maintained as an open-source project. Independent implementations, forks and commercial adoption are welcome under the applicable license.
+
+## License, attribution and stewardship
+
+The framework is licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for attribution, [AUTHORS.md](AUTHORS.md) for contribution credit, [CITATION.cff](CITATION.cff) for research citations, and [TRADEMARKS.md](TRADEMARKS.md) for project identity guidelines. The [proposed Open Source Charter](OPEN_SOURCE_CHARTER.md) describes our long-term stewardship intent. Separately developed proprietary products are outside the scope of this public project.
+
 ## Quick start
 
 ```sh
