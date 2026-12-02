@@ -17,7 +17,8 @@
     "sidechain:demo": "node projects/sidechain-demo/demo.mjs",
     "bridge:demo": "node experiments/bridge/demo.mjs",
     "bridge:conditional": "node experiments/bridge-conditional/demo.mjs",
-    "context:demo": "node experiments/context-conditioning/demo.mjs"
+    "context:demo": "node experiments/context-conditioning/demo.mjs",
+    "release:audit": "node tools/release/audit.mjs"
   },
   "engines": {
     "node": ">=22.13"

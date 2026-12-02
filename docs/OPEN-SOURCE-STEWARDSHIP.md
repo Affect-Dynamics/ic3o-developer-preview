@@ -29,3 +29,7 @@ The public ic3o project includes the released open-source framework and its desi
 Apache-2.0 permits commercial adoption and proprietary downstream changes. No stewardship policy can retroactively take away lawful permissions or impose additional restrictions on the existing license. A future license change requires review of the complete rights and dependency chain.
 
 See [LICENSE](../LICENSE), [NOTICE](../NOTICE), [AUTHORS.md](../AUTHORS.md), [TRADEMARKS.md](../TRADEMARKS.md), and [GOVERNANCE.md](../GOVERNANCE.md).
+
+## Release audit tooling
+
+Use the [release audit](RELEASE-AUDIT.md) to generate a commit-specific inventory and review attestation before publication. Automated success is not legal clearance.
