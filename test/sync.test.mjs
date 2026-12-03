@@ -9,7 +9,7 @@ function setup(t){
     const root=fs.mkdtempSync(path.join(os.tmpdir(),'ic3o-sync-'));
     t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
     const source=path.join(root,'source');fs.mkdirSync(source);
-    const git=(...args)=>execFileSync('git',['-C',source,...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+    const git=(...args)=>execFileSync('git',['-c','core.hooksPath='+path.join(root,'disabled-hooks'),'-c','commit.gpgsign=false','-C',source,...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
     git('init','-b','main');git('config','user.name','Fixture');git('config','user.email','fixture@example.invalid');
     for(const dir of ['registry','mode']){fs.mkdirSync(path.join(source,dir));fs.writeFileSync(path.join(source,dir,'fixture'),'fixture');}
     const commit=text=>{fs.writeFileSync(path.join(source,'cli.mjs'),text);git('add','.');git('commit','-m',text);return git('rev-parse','HEAD');};
