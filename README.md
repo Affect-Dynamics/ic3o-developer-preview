@@ -106,3 +106,7 @@ The native grammar and API are unstable. The prototype has no production authent
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). Contributions should preserve observable contracts and include reproducible tests.
+
+## Release auditing
+
+Run `npm run release:audit` before preparing a software release. See [release audit instructions](docs/RELEASE-AUDIT.md) for commit-specific reports, human review and archival scope.

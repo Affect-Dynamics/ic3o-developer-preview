@@ -1,0 +1,25 @@
+name: Release audit
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: node --test test/release-audit.test.mjs
+      - run: npm run release:audit -- --report "$RUNNER_TEMP/release-audit.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-audit
+          path: ${{ runner.temp }}/release-audit.json
+          if-no-files-found: warn
