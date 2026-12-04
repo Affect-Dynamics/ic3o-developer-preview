@@ -25,25 +25,32 @@ export function createNetworkTool(file,name){
   return runtime.run(n,args).output;
  }};
 }
-export function createRpc(tool){
- return m=>{
+// Host supplies a trusted registry and authenticated context; clients cannot select paths.
+export function createRegistryRpc(registry,{serverInfo={name:'ic3o-mcp',version:'0.1.0'},instructions}={}){
+ if(typeof registry.list!=='function'||typeof registry.call!=='function')throw Error('Invalid registry');
+ return (m,principal)=>{
   const id=m?.id??null;
   const error=(code,message)=>({jsonrpc:'2.0',id,error:{code,message}});
   if(!m||m.jsonrpc!=='2.0'||typeof m.method!=='string'||Array.isArray(m))return error(-32600,'Invalid request');
   if(!Object.hasOwn(m,'id'))return undefined;
   let result;
   switch(m.method){
-   case 'initialize':result={protocolVersion:['2025-03-26','2025-06-18','2025-11-25'].includes(m.params?.protocolVersion)?m.params.protocolVersion:'2025-11-25',capabilities:{tools:{}},serverInfo:{name:'ic3o-mcp',version:'0.1.0'}};break;
+   case 'initialize':result={protocolVersion:['2025-03-26','2025-06-18','2025-11-25'].includes(m.params?.protocolVersion)?m.params.protocolVersion:'2025-11-25',capabilities:{tools:{}},serverInfo,...(instructions?{instructions}:{})};break;
    case 'ping':result={};break;
-   case 'tools/list':result={tools:[tool.definition]};break;
+   case 'tools/list':result={tools:registry.list(principal)};break;
    case 'tools/call':
-    if(m.params?.name!==tool.definition.name)return error(-32602,'Unknown tool');
-    try{const output=tool.call(m.params.arguments??{});result={content:[{type:'text',text:JSON.stringify(output)}],structuredContent:output};}
-    catch(e){result={isError:true,content:[{type:'text',text:e.message}]};}break;
+    if(!registry.list(principal).some(t=>t.name===m.params?.name))return error(-32602,'Unknown tool');
+    try{
+     const output=registry.call(m.params.name,m.params.arguments??{},principal);
+     result={content:[{type:'text',text:JSON.stringify(output)}],...(output!==null&&typeof output==='object'&&!Array.isArray(output)?{structuredContent:output}:{})};
+    }catch(e){result={isError:true,content:[{type:'text',text:e.message}]};}break;
    default:return error(-32601,'Method not found');
   }
   return {jsonrpc:'2.0',id,result};
  };
+}
+export function createRpc(tool){
+ return createRegistryRpc({list:()=>[tool.definition],call:(name,args)=>tool.call(args)});
 }
 function parse(rpc,text){let m;try{m=JSON.parse(text);}catch{return {jsonrpc:'2.0',id:null,error:{code:-32700,message:'Parse error'}};}return rpc(m);}
 export async function serve(file,args){
