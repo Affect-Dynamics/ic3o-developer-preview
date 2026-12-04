@@ -1,3 +1,3 @@
-# Collective inspection in the developer preview
+# Collective inspection
 
-Run the developer preview server and open /collective. The view uses the existing preview's paper, ink, blue and ochre design system. Enter your own HTTPS MCP endpoint and test credential. No endpoint or organization secret is bundled. Browser access requires the remote application to explicitly allow the developer preview origin and support CORS preflight for Authorization and Content-Type; otherwise the connection will fail. This is a read-only client, not a restriction on what the credential can do. No automatic polling, no local storage. Only use synthetic data.
+The standalone developer-preview Collective explorer has been retired. Use the Collective section of the [sc3o developer workspace](https://github.com/Affect-Dynamics/sc3o-preview). The framework repository does not provide a separate Collective dashboard.

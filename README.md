@@ -24,7 +24,7 @@ ic test projects/order
 npm start
 ```
 
-Open http://127.0.0.1:8799. The local demo is unauthenticated; do not expose it to untrusted networks. If `ic` conflicts with another executable, use `ic3o` instead or `node cli.mjs` without linking. The package is deliberately marked private to prevent accidental npm publication during the developer preview.
+The framework API is at http://127.0.0.1:8799; its root returns JSON service information, not a dashboard. For the interactive developer workspace use [sc3o-preview](https://github.com/Affect-Dynamics/sc3o-preview). The local API is unauthenticated; do not expose it to untrusted networks. If `ic` conflicts with another executable, use `ic3o` instead or `node cli.mjs` without linking. The package is deliberately marked private to prevent accidental npm publication during the developer preview.
 
 ## The architectural pattern
 

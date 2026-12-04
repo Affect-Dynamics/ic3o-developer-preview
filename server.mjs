@@ -16,7 +16,8 @@ function asset(res,name,body){res.writeHead(200,{'Content-Type':name.endsWith('.
 async function body(req){let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>65536)throw Error('Request too large')}return JSON.parse(raw)}
 export const server=http.createServer(async(req,res)=>{try{
  const url=new URL(req.url,'http://localhost');
- if(req.method==='GET'&&['/','/app.js','/style.css','/ilk.js','/collective','/collective.html','/collective.css','/collective.js'].includes(url.pathname)){const file=url.pathname==='/'?'index.html':url.pathname==='/collective'?'collective.html':url.pathname.slice(1);return asset(res,file,await fs.readFile(new URL(file,publicDir)))}
+ if(req.method==='GET'&&url.pathname==='/')return json(res,200,{service:'ic3o',role:'framework-api',workspace:'https://github.com/Affect-Dynamics/sc3o-preview',documentation:'https://affect-dynamics.github.io/ic3o-developer-preview/'});
+ if(req.method==='GET'&&['/style.css','/ilk.js'].includes(url.pathname)){const file=url.pathname.slice(1);return asset(res,file,await fs.readFile(new URL(file,publicDir)))}
  if(req.method==='GET'&&url.pathname==='/api/network')return json(res,200,inspect(load(process.env.ILK_PEP||undefined)));
  if(req.method==='GET'&&url.pathname==='/api/tests')return json(res,200,fixtures(load(process.env.ILK_PEP||undefined),process.env.ILK_FIXTURES||undefined));
  if(req.method==='POST'&&url.pathname==='/api/run'){const trace=[];try{return json(res,200,current().execute(await body(req),trace))}catch(e){return json(res,400,{error:e.message,trace})}}

@@ -71,9 +71,8 @@ jobs:
                 try { page = await fetch(base); if (page.ok) break; } catch {}
                 await new Promise(r => setTimeout(r, 500));
               }
-              assert.ok(page?.ok, \"Dashboard not reachable\");
-              const html = await page.text();
-              assert.ok(html.includes(\"ic3o\") || html.includes(\"IC3O\"), \"Dashboard branding missing\");
+              assert.ok(page?.ok, \"Framework API not reachable\");
+              assert.equal((await page.json()).role, \"framework-api\");
               const network = await fetch(base + \"/api/network\");
               assert.ok(network.ok);
               assert.equal((await network.json()).name, \"order\");
@@ -85,7 +84,7 @@ jobs:
               assert.ok(run.ok);
               const result = await run.json();
               assert.deepEqual(result.output, {allocation:5,total:1250,remaining:0});
-              console.log(\"Cloud dashboard, network, fixtures and execution verified\");
+              console.log(\"Cloud API, network, fixtures and execution verified\");
             "
           ' sh "$GITHUB_SHA"
       - name: Attempt cloud teardown even on failure

@@ -9,7 +9,7 @@ npm test
 npm start
 ```
 
-Open http://127.0.0.1:8799 in a browser (also works on the same Android device as Termux). PORT can override the port. HOST defaults to loopback; the demo has no authentication and should not be exposed publicly.
+The local framework API listens at http://127.0.0.1:8799 and returns JSON service information at its root. For an interactive workspace use [sc3o-preview](https://github.com/Affect-Dynamics/sc3o-preview). PORT can override the port. HOST defaults to loopback; the API has no authentication and should not be exposed publicly.
 
 ## CLI
 
@@ -21,7 +21,7 @@ node cli.mjs test
 node cli.mjs run projects/order/pep/order.pep requested=8 available=5 unit_price=250
 ```
 
-All commands accept an optional PEP path or conventional project directory after the command. A directory `projects/order` selects `projects/order/pep/order.pep`. For a custom layout, pass the entry PEP directly. `test` also accepts an optional fixture file after the PEP or project directory. The HTTP server accepts `ILK_PEP` (entry PEP or project directory) and `ILK_FIXTURES` (fixture path) environment variables; its browser form is still the order example. Run requires explicit key=value inputs. `resolve` reports existing bindings; it does not discover or generate implementations. Inspect, validate and run load native files each time. The HTTP demo reloads those same definitions for each request. The browser form is specific to the example.
+All commands accept an optional PEP path or conventional project directory after the command. A directory `projects/order` selects `projects/order/pep/order.pep`. For a custom layout, pass the entry PEP directly. `test` also accepts an optional fixture file after the PEP or project directory. The HTTP server accepts `ILK_PEP` (entry PEP or project directory) and `ILK_FIXTURES` (fixture path) environment variables. Run requires explicit key=value inputs. `resolve` reports existing bindings; it does not discover or generate implementations. Inspect, validate and run load native files each time. The HTTP demo reloads those same definitions for each request. The standalone browser form has been retired.
 
 ## Native artifacts
 
@@ -38,7 +38,7 @@ Contract assertions support simple comparisons (`=`, `!=`, `>=`, `<=`, `>`, `<`)
 
 ## Demo
 
-8 requested, 5 available, 250 cents each yields allocation 5, total 1250 cents and remaining 0. Change inputs freely; fixture expectations do not apply to ordinary runs. Negative quantities fail the live contract. The inventory preview is a route envelope only, not a stock mutation. The frontend shows actual trace evidence and allows entering the embedded allocation PEP. The same runtime powers both CLI and HTTP.
+8 requested, 5 available, 250 cents each yields allocation 5, total 1250 cents and remaining 0. Change inputs freely; fixture expectations do not apply to ordinary runs. Negative quantities fail the live contract. The inventory preview is a route envelope only, not a stock mutation. The HTTP API exposes trace evidence and the embedded allocation PEP through the network endpoint. The same runtime powers both CLI and HTTP.
 
 ## Limits
 
@@ -143,7 +143,7 @@ A project-local embedded PEP inherits the caller's visible Modes and can import 
 
 **ThICCC Architecture** is the architectural paradigm. The **ic3o Framework** is the development framework implementing it; **ilk** is the encompassing infrastructure.
 
-A `.context` may have a conventional frontend directory at `../frontend/<context-stem>/index.html` or explicitly select a directory using a `Frontend` section. This does not create a fifth native primitive. The directory may be in a project or an imported Mode. Frontends are optional. The original architecture viewer remains at `/`.
+A `.context` may have a conventional frontend directory at `../frontend/<context-stem>/index.html` or explicitly select a directory using a `Frontend` section. This does not create a fifth native primitive. The directory may be in a project or an imported Mode. Frontends are optional. The standalone architecture viewer at `/` has been removed. Context frontends are explicit examples or application assets at `/frontend/<instance>/`, not the developer workspace.
 
 ```text
 order/
